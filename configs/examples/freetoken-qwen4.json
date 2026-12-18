@@ -1,0 +1,16 @@
+{
+  "base_url": "http://127.0.0.1:1919/v1",
+  "api_key": "not-needed",
+  "model": "Qwen4-35B-A3B-NVFP4",
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "request_timeout": 1800,
+  "exec_timeout": 15,
+  "concurrency": 1,
+  "stream": true,
+  "extra_body": {
+    "stream_options": {"include_usage": true},
+    "chat_template_kwargs": {"enable_thinking": false},
+    "presence_penalty": 0.6
+  }
+}

@@ -17,10 +17,10 @@ sys.path.insert(0, str(ROOT))
 
 from tasks.python_tasks import TASKS as PY_TASKS  # noqa: E402
 from tasks.bash_tasks import TASKS as SH_TASKS  # noqa: E402
-from run_bench import grade_python, grade_bash  # noqa: E402
+from tasks.qtest_tasks import TASKS as QT_TASKS  # noqa: E402
+from run_bench import grade_python, grade_bash, grade_qtest, extract_files  # noqa: E402
 
 EXEC_TIMEOUT = 30
-
 
 def main() -> int:
     bad = 0
@@ -59,12 +59,58 @@ def main() -> int:
             bad += 1
             print(f"  FAIL {t['id']:<26} accepted a wrong answer")
 
+    print("\n== qtest (reference passes every case, untouched workspace fails, reply round-trips) ==")
+    cases_ok = cases_all = 0
+    for t in QT_TASKS:
+        ref = grade_qtest(t, t["reference"], EXEC_TIMEOUT)
+        base = grade_qtest(t, {}, EXEC_TIMEOUT)
+        cases_ok += ref["cases_passed"]
+        cases_all += ref["cases_total"]
+        # the reference written the way a model is asked to reply, and the way
+        # the prompt itself shows files; both must parse back to the same overlay
+        reply_a = "Here you go.\n\n" + "\n".join(
+            "```python\n# file: %s\n%s```\n" % (path, body) for path, body in t["reference"].items())
+        reply_b = "\n".join(
+            "### File: %s\n```python\n%s```\n" % (path, body) for path, body in t["reference"].items())
+        problems = []
+        expected_checks = [c['name'] for c in t['checks']]
+        if ref.get('discovered_checks') != expected_checks:
+            problems.append('check catalogue differs from discovered reference checks; regenerate tasks/qtest_checks.json')
+        if not ref["passed"]:
+            problems.append("reference: " + ref["detail"])
+        if base["passed"]:
+            problems.append("untouched workspace passed")
+        for name, reply in (("file-comment", reply_a), ("heading", reply_b)):
+            got, _ = extract_files(reply, t)
+            if set(got) != set(t["reference"]):
+                problems.append(f"{name} reply parsed as {sorted(got)}")
+        # single-file tasks: a bare unlabelled block lands on the target
+        if t["target"] and len(t["reference"]) == 1:
+            got, _ = extract_files("```python\n" + next(iter(t["reference"].values())) + "```", t)
+            if list(got) != [t["target"]]:
+                problems.append(f"unlabelled block parsed as {sorted(got)}")
+        # the solution overlay is only written to files the prompt names
+        stray = set(t["reference"]) - set(t["workspace"]) - set(t["new_files"])
+        if stray:
+            problems.append(f"solution creates files the prompt never names: {sorted(stray)}")
+        bad += bool(problems)
+        status = "FAIL" if problems else "ok  "
+        print(f"  {status} {t['id']:<26} ref {ref['cases_passed']}/{ref['cases_total']}, "
+              f"untouched {base['cases_passed']}/{base['cases_total']}  {'; '.join(problems)}")
+    print(f"  reference cases {cases_ok}/{cases_all}")
+
     py_ids = {t["id"] for t in PY_TASKS}
     if len(py_ids) != len(PY_TASKS):
         bad += 1
         print("\nFAIL duplicate python task ids")
 
-    print(f"\n{len(PY_TASKS)} python + {len(SH_TASKS)} bash tasks; {bad} problem(s)")
+    all_ids = [t["id"] for t in PY_TASKS + SH_TASKS + QT_TASKS]
+    if len(set(all_ids)) != len(all_ids):
+        bad += 1
+        print("\nFAIL duplicate task ids across banks")
+
+    print(f"\n{len(PY_TASKS)} python + {len(SH_TASKS)} bash "
+          f"+ {len(QT_TASKS)} qtest tasks; {bad} problem(s)")
     return 1 if bad else 0
 
 
