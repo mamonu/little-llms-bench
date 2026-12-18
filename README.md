@@ -1,7 +1,8 @@
 # litlle llm bench
 
 A small, self-contained benchmark for grading local LLMs on **Python** and **Bash**.
-Python 3.10+ and the standard library only — no pip install. Works with a model
+Runs on Windows, macOS and Linux with Python 3.10+ and the standard library
+only — no pip install. Works with a model
 server on this machine, on your home network, or a cloud service offering an
 OpenAI-compatible **Chat Completions** endpoint.
 
@@ -25,16 +26,34 @@ reasoning is visible when the server includes it in the response.
 ```sh
 git clone https://github.com/mamonu/little-llms-bench.git
 cd little-llms-bench
-python run_bench.py --list
-python run_bench.py --help
+python3 run_bench.py --list
+python3 run_bench.py --help
 ```
 
-Use `python3` on macOS, or `py -3` on Windows if that is how Python is installed.
+The `sh` examples use `python3` on macOS/Linux. In Windows PowerShell or Command
+Prompt, use `py -3` instead (or `python` if that is your Python 3.10+ command):
+
+```powershell
+py -3 run_bench.py --list
+py -3 run_bench.py --help
+```
 
 ### Configure once
 
 Copy `config.example.json` to `config.json`, then edit the endpoint and model ID.
 Your personal `config.json` is ignored by Git.
+
+**macOS / Linux** (keeps an existing `config.json`):
+
+```sh
+cp -n config.example.json config.json
+```
+
+**Windows PowerShell** (use a new destination name if `config.json` exists):
+
+```powershell
+Copy-Item .\config.example.json .\config.json
+```
 
 For FreeToken Qwen4, Strata Qwen4 or LM Studio OSS20B, see the reviewed
 [local config examples](configs/examples/README.md). Copy one into the ignored
@@ -42,8 +61,8 @@ For FreeToken Qwen4, Strata Qwen4 or LM Studio OSS20B, see the reviewed
 configs stay private by default.
 
 ```sh
-python run_bench.py --config --stream
-python run_bench.py -config other-config.json --max-tokens 16384
+python3 run_bench.py --config --stream
+python3 run_bench.py -config other-config.json --max-tokens 16384
 ```
 
 `-config` and `--config` are aliases. Without a path they read `config.json`
@@ -69,6 +88,19 @@ different file. Set `PYTHON` to an interpreter executable path if needed (no
 embedded arguments). The Windows launcher tries `py -3`, then `python`; the
 shell launcher defaults to `python3`. They preserve the runner's exit status.
 
+Git records `run_bench.sh` as executable. If an archive or file copy loses that
+permission, run `chmod +x run_bench.sh`, or use `sh ./run_bench.sh` with the
+same flags. To select a Python installation outside PATH, set the launcher's
+`PYTHON` to an executable path, for example:
+
+```sh
+PYTHON="/path/to/python3" ./run_bench.sh --list
+```
+
+In PowerShell, the equivalent is `$env:PYTHON = "C:\path\to\python.exe"`
+followed by `.\run_bench.bat --list`. Replace either example path with your
+installed Python 3.10+ executable.
+
 ### Configure per run
 
 Without `--config`, no file is loaded. Every config key has a matching flag:
@@ -77,13 +109,13 @@ Precedence is **built-in defaults < `OPENAI_API_KEY` < config file < explicit fl
 
 ```sh
 # Server on this machine
-python run_bench.py --base-url http://localhost:8000/v1 --model your-model --max-tokens 8192
+python3 run_bench.py --base-url http://localhost:8000/v1 --model your-model --max-tokens 8192
 
 # Server on your home network (use its actual IP and port)
-python run_bench.py --base-url http://192.168.1.10:8000/v1 --model your-model
+python3 run_bench.py --base-url http://192.168.1.10:8000/v1 --model your-model
 
 # Cloud: set OPENAI_API_KEY in your environment, then use the provider's URL/model
-python run_bench.py --base-url https://api.example.com/v1 --model provider-model
+python3 run_bench.py --base-url https://api.example.com/v1 --model provider-model
 ```
 
 The URLs above are examples. Supply the API **base** URL, including `/v1` or
@@ -200,7 +232,7 @@ problems; `--id` and `--limit` still select **problems**, and filtered runs reta
 the same global check numbers. Existing saved runs are not rewritten.
 
 The expected check catalogue lives in `tasks/qtest_checks.json` and is validated
-against discovery of the reference suites by `python verify_tasks.py`. Update
+against discovery of the reference suites by `python3 verify_tasks.py`. Update
 that catalogue when adding or changing hidden checks, including dynamic tests.
 
 Grading gets at least 120 s per task (`--exec-timeout` can raise it), because
@@ -209,8 +241,15 @@ in `tasks/qtest/<upstream-name>/` with the upstream layout; metadata (id,
 difficulty, category) is in `tasks/qtest_tasks.py`.
 
 ```sh
-python run_bench.py --config --only qtest
-python run_bench.py --config --id t12-minimal-diff --id qt14_aliasing_bug
+python3 run_bench.py --config --only qtest --max-tokens 16384
+python3 run_bench.py --config --id t12-minimal-diff --id qt14_aliasing_bug
+```
+
+In Windows PowerShell, use the batch launcher with the same selections:
+
+```powershell
+.\run_bench.bat --only qtest --max-tokens 16384
+.\run_bench.bat --id t12-minimal-diff --id qt14_aliasing_bug
 ```
 
 These replies are long (whole files, up to six of them on t13/t15), so give the
@@ -229,8 +268,8 @@ Edit `tasks/python_tasks.py` or `tasks/bash_tasks.py` — each task is a dict, a
 the docstring at the top of each file documents the fields. Every Python task
 carries a `reference` solution. Then run:
 
-```
-python verify_tasks.py
+```sh
+python3 verify_tasks.py
 ```
 
 which asserts that (a) every reference solution passes its own tests (for
@@ -245,8 +284,11 @@ checks). An unfiltered run makes 45 model requests and scores 201 units: the
 Run CLI and transport regression tests without contacting a model:
 
 ```sh
-python -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -v
 ```
+
+On Windows, use `py -3 verify_tasks.py` and
+`py -3 -m unittest discover -s tests -v` for the same checks.
 
 Git ignores `runs/`, `logs/`, local config, Python caches, common weight files,
 and model/artifact directories. Keep custom private config files outside the

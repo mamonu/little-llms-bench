@@ -14,15 +14,32 @@ Start the model in its inference app first. Check that `base_url` and `model`
 match the app's API settings; Strata's port may differ between installations.
 The runner appends `/chat/completions` to the base URL.
 
+The benchmark client runs on Windows, macOS and Linux with Python 3.10+.
+These examples describe API connections; use an inference app and model build
+available for your operating system. For a server on another machine, replace
+`127.0.0.1` with that machine's reachable address.
+
 ## Make a private copy
 
-Run these commands from the repository root in PowerShell. Choose a new
-destination name so you keep any configs you already use:
+Run the commands for your shell from the repository root. Choose a new
+destination name so you keep any configs you already use.
+
+**Windows PowerShell:**
 
 ```powershell
 New-Item -ItemType Directory -Force .\configs\local\my-models | Out-Null
 Copy-Item .\configs\examples\strata-qwen4.json .\configs\local\my-models\strata-qwen4.json
 ```
+
+**macOS / Linux (sh, Bash or zsh):**
+
+```sh
+mkdir -p configs/local/my-models
+cp -n configs/examples/strata-qwen4.json configs/local/my-models/strata-qwen4.json
+```
+
+`cp -n` keeps an existing destination file; choose another filename if you
+want a fresh copy.
 
 Customize the private copy. If your server requires a key, put it in that copy's
 `api_key` field. Keep real keys, passwords and authorization headers out of the
@@ -32,20 +49,56 @@ example files.
 
 Run the original 20 Python and 10 Bash problems:
 
+**Windows PowerShell:**
+
 ```powershell
 .\run_bench.bat --config .\configs\local\my-models\strata-qwen4.json --limit 30 --outdir .\runs\strata
+```
+
+**macOS / Linux:**
+
+```sh
+./run_bench.sh --config configs/local/my-models/strata-qwen4.json --limit 30 --outdir runs/strata
 ```
 
 Run all 15 qtest coding problems, scored as 171 individual checks, with more
 room for multi-file answers:
 
+**Windows PowerShell:**
+
 ```powershell
 .\run_bench.bat --config .\configs\local\my-models\strata-qwen4.json --only qtest --max-tokens 16384 --outdir .\runs\strata\qtest
 ```
 
+**macOS / Linux:**
+
+```sh
+./run_bench.sh --config configs/local/my-models/strata-qwen4.json --only qtest --max-tokens 16384 --outdir runs/strata/qtest
+```
+
 Use the corresponding private copy and a different output folder for FreeToken
-or LM Studio. For Python installations without `py` or `python` on PATH, set
-the launcher's `PYTHON` variable to your Python executable path.
+or LM Studio. The Windows launcher tries `py -3`, then `python`; the Unix shell
+launcher uses `python3`. Both need Python 3.10 or newer.
+
+If a downloaded archive lost the shell launcher's executable permission, run
+`chmod +x run_bench.sh` once, or use `sh ./run_bench.sh` with the same arguments.
+You can also invoke the runner directly with `python3 run_bench.py` on
+macOS/Linux or `py -3 run_bench.py` on Windows, followed by the same flags.
+
+For a Python installation outside PATH, optionally choose its executable:
+
+**Windows PowerShell** (replace the example path):
+
+```powershell
+$env:PYTHON = "C:\path\to\python.exe"
+.\run_bench.bat --config .\configs\local\my-models\strata-qwen4.json --list
+```
+
+**macOS / Linux** (replace the example path):
+
+```sh
+PYTHON="/path/to/python3" ./run_bench.sh --config configs/local/my-models/strata-qwen4.json --list
+```
 
 The Qwen examples disable thinking through `chat_template_kwargs`; providers
 may handle this option differently. The OSS20B example retains its reasoning
