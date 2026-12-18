@@ -35,6 +35,22 @@ class CLI(unittest.TestCase):
                      '--extra-body', '--no-stream'):
             self.assertIn(flag, result.stdout)
 
+    def test_default_bank_contains_only_python_bash_and_qtest(self):
+        selected = run_bench.select_tasks('all', None, None)
+        self.assertEqual(len(selected), 45)
+        self.assertEqual({kind for _, kind in selected}, {'python', 'bash', 'qtest'})
+        self.assertEqual([kind for _, kind in selected[:30]], ['python'] * 20 + ['bash'] * 10)
+        self.assertEqual(sum(len(task['checks']) for task, kind in selected if kind == 'qtest'), 171)
+
+    def test_removed_competition_options_are_rejected(self):
+        for args in (('--only', 'cforcespy'), ('--anonymize',)):
+            with self.subTest(args=args):
+                result = self.invoke(*args, '--list')
+                self.assertEqual(result.returncode, 2)
+        help_result = self.invoke('--help')
+        self.assertNotIn('cforcespy', help_result.stdout)
+        self.assertNotIn('--anonymize', help_result.stdout)
+
     def test_bad_config_and_values_are_usage_errors(self):
         path = self.tmp / 'bad.json'
         for content in ('{', '[]', '{"concurrency":0}', '{"stream":"false"}',

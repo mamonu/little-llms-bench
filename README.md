@@ -14,6 +14,10 @@ reasoning is visible when the server includes it in the response.
   unit tests in an isolated subprocess. Pass = exit code 0.
 - **10 Bash tasks**, graded by normalised string match (no shell execution, so this
   runs fine on Windows).
+- **15 qtest tasks** (`--only qtest`), multi-file "real project" tasks ported from
+  [qwen-tester](https://github.com/hellimedic-smoke/qwen-tester): fix, refactor,
+  optimise, write tests. One model response per problem, graded by **171
+  individually numbered and scored checks** in hidden `unittest` suites; see below.
 - Tiered `easy` / `medium` / `hard`, tagged by category.
 
 ## Quick start
@@ -31,6 +35,11 @@ Use `python3` on macOS, or `py -3` on Windows if that is how Python is installed
 
 Copy `config.example.json` to `config.json`, then edit the endpoint and model ID.
 Your personal `config.json` is ignored by Git.
+
+For FreeToken Qwen4, Strata Qwen4 or LM Studio OSS20B, see the reviewed
+[local config examples](configs/examples/README.md). Copy one into the ignored
+`configs/local/` directory before customizing it; personal local and cloud
+configs stay private by default.
 
 ```sh
 python run_bench.py --config --stream
@@ -100,9 +109,9 @@ Try `--only bash --limit 1` for a small endpoint smoke test.
 | `--base-url URL` | API base URL; default `http://localhost:8000/v1` |
 | `--api-key KEY` | Bearer token; default environment key or `not-needed` |
 | `--model ID` | server model ID; default `local-model` |
-| `--only python` / `--only bash` | run one half |
+| `--only python` / `--only bash` / `--only qtest` | run one task bank |
 | `--limit N` | first N tasks |
-| `--id py17_retry_decorator` | run specific tasks (repeatable) |
+| `--id py17_retry_decorator` | run specific tasks (repeatable); qtest also accepts upstream names such as `t05-perf-dedup` |
 | `--temperature 0.2` | non-negative sampling temperature; default `0.0` |
 | `--max-tokens 8192` | positive token cap; built-in default `1024`, example config `8192` |
 | `--request-timeout 300` | positive HTTP socket timeout in seconds; default `300` |
@@ -151,6 +160,62 @@ edge cases, error types, non-mutation of inputs, and — for `py18` — a 200k-e
 timing check that fails a naive `max()`-per-window solution. `py19` blocks
 `eval`/`exec`/`compile` by inspecting the submitted source.
 
+## How qtest grading works
+
+The qtest bank comes from [qwen-tester](https://github.com/hellimedic-smoke/qwen-tester),
+which runs an agent that edits files over many turns. Here each task is one chat
+request, like every other task in this bench:
+
+1. the prompt is the task's `PROMPT.md` followed by **every** file in its
+   starting workspace (the hidden `_verify_*.py` tests are never shown);
+2. the model replies with the full new contents of each file it creates or
+   changes, one fenced block per file, with `# file: path/to/file.py` as the
+   block's first line. A path in the fence's info string or on the line above
+   the block is also accepted, and on single-file tasks a lone unlabelled
+   block is written to the task's main file;
+3. the harness copies the workspace to a temp dir, overlays those files (paths
+   outside the project and `_verify_*` names are ignored), adds the hidden tests,
+   and runs a trusted unittest wrapper in an isolated Python subprocess,
+   discovering `_verify_*.py` and recording each check's result as structured JSON.
+
+Each hidden unittest check is a separate scoring unit, numbered **001–171**
+across the qtest bank, with a problem-prefixed ID such as
+`qt02_lru_cache.001`. The headline score counts individual checks: a problem
+with nine passing checks and one failing check contributes **9/10**, rather
+than a single failed task. A complete qtest run still sends **15 model requests**.
+
+Console output and `report.md` list every numbered check and its result. The
+report also groups results by coding problem, with latency recorded once per
+problem. `results.json` retains the 15 original problem `records`, including
+their raw answers and nested `checks`, and provides a flat top-level `checks`
+list for comparisons. `summary.passed`, `summary.total`, percentages and
+breakdowns count checks; `problems_passed` and `problems_total` retain the
+secondary count of fully passed coding problems. Other task banks still count
+one score per task; mixed runs count those tasks plus the selected qtest checks.
+
+Only successful checks earn a pass. Skipped, missing, import-failing and unrun
+checks remain in the denominator. Checks completed before a grading timeout
+keep their individual results. `--list` shows check numbers under their parent
+problems; `--id` and `--limit` still select **problems**, and filtered runs retain
+the same global check numbers. Existing saved runs are not rewritten.
+
+The expected check catalogue lives in `tasks/qtest_checks.json` and is validated
+against discovery of the reference suites by `python verify_tasks.py`. Update
+that catalogue when adding or changing hidden checks, including dynamic tests.
+
+Grading gets at least 120 s per task (`--exec-timeout` can raise it), because
+several suites spawn subprocesses or wait on deadlock timers. Task files live
+in `tasks/qtest/<upstream-name>/` with the upstream layout; metadata (id,
+difficulty, category) is in `tasks/qtest_tasks.py`.
+
+```sh
+python run_bench.py --config --only qtest
+python run_bench.py --config --id t12-minimal-diff --id qt14_aliasing_bug
+```
+
+These replies are long (whole files, up to six of them on t13/t15), so give the
+model a generous `--max-tokens`, especially a reasoning model.
+
 ## How Bash grading works
 
 Bash questions are output-prediction ("what does this print?") with a single
@@ -168,10 +233,14 @@ carries a `reference` solution. Then run:
 python verify_tasks.py
 ```
 
-which asserts that (a) every reference solution passes its own tests, (b) every
+which asserts that (a) every reference solution passes its own tests (for
+qtest: the upstream solution overlay passes all 171 cases, the untouched
+workspace fails, and the solution parses back through the reply extractor), (b) every
 task *rejects* an empty solution (so no test is vacuously true), and (c) every
 Bash answer key round-trips through the grader and rejects a wrong answer.
-Current state: 20 + 10 tasks, 0 problems.
+Current state: 20 Python + 10 Bash + 15 qtest coding problems (171 individual
+checks). An unfiltered run makes 45 model requests and scores 201 units: the
+30 Python/Bash tasks plus the 171 qtest checks.
 
 Run CLI and transport regression tests without contacting a model:
 

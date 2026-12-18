@@ -1,0 +1,14 @@
+{
+  "base_url": "http://127.0.0.1:1234/v1",
+  "api_key": "not-needed",
+  "model": "gpt-oss-20b",
+  "temperature": 0.0,
+  "max_tokens": 4096,
+  "request_timeout": 1800,
+  "exec_timeout": 15,
+  "concurrency": 1,
+  "stream": true,
+  "extra_body": {
+    "stream_options": {"include_usage": true}
+  }
+}

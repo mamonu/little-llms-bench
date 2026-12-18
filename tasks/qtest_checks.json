@@ -1,0 +1,887 @@
+{
+  "qt01_duration_parse": [
+    {
+      "number": 1,
+      "id": "qt01_duration_parse.001",
+      "name": "_verify_duration.TestParseDuration.test_combined"
+    },
+    {
+      "number": 2,
+      "id": "qt01_duration_parse.002",
+      "name": "_verify_duration.TestParseDuration.test_multi_digit"
+    },
+    {
+      "number": 3,
+      "id": "qt01_duration_parse.003",
+      "name": "_verify_duration.TestParseDuration.test_rejects_bare_number"
+    },
+    {
+      "number": 4,
+      "id": "qt01_duration_parse.004",
+      "name": "_verify_duration.TestParseDuration.test_rejects_empty"
+    },
+    {
+      "number": 5,
+      "id": "qt01_duration_parse.005",
+      "name": "_verify_duration.TestParseDuration.test_rejects_negative_and_garbage"
+    },
+    {
+      "number": 6,
+      "id": "qt01_duration_parse.006",
+      "name": "_verify_duration.TestParseDuration.test_rejects_unit_without_number"
+    },
+    {
+      "number": 7,
+      "id": "qt01_duration_parse.007",
+      "name": "_verify_duration.TestParseDuration.test_rejects_unknown_unit"
+    },
+    {
+      "number": 8,
+      "id": "qt01_duration_parse.008",
+      "name": "_verify_duration.TestParseDuration.test_single_units"
+    },
+    {
+      "number": 9,
+      "id": "qt01_duration_parse.009",
+      "name": "_verify_duration.TestParseDuration.test_whitespace"
+    },
+    {
+      "number": 10,
+      "id": "qt01_duration_parse.010",
+      "name": "_verify_duration.TestParseDuration.test_zero"
+    }
+  ],
+  "qt02_lru_cache": [
+    {
+      "number": 11,
+      "id": "qt02_lru_cache.001",
+      "name": "_verify_lru.TestLRUCache.test_basic_get_put"
+    },
+    {
+      "number": 12,
+      "id": "qt02_lru_cache.002",
+      "name": "_verify_lru.TestLRUCache.test_capacity_zero"
+    },
+    {
+      "number": 13,
+      "id": "qt02_lru_cache.003",
+      "name": "_verify_lru.TestLRUCache.test_eviction_order"
+    },
+    {
+      "number": 14,
+      "id": "qt02_lru_cache.004",
+      "name": "_verify_lru.TestLRUCache.test_get_refreshes_recency"
+    },
+    {
+      "number": 15,
+      "id": "qt02_lru_cache.005",
+      "name": "_verify_lru.TestLRUCache.test_is_constant_time"
+    },
+    {
+      "number": 16,
+      "id": "qt02_lru_cache.006",
+      "name": "_verify_lru.TestLRUCache.test_len"
+    },
+    {
+      "number": 17,
+      "id": "qt02_lru_cache.007",
+      "name": "_verify_lru.TestLRUCache.test_negative_capacity"
+    },
+    {
+      "number": 18,
+      "id": "qt02_lru_cache.008",
+      "name": "_verify_lru.TestLRUCache.test_put_existing_refreshes_and_updates"
+    }
+  ],
+  "qt03_csv_quoting": [
+    {
+      "number": 19,
+      "id": "qt03_csv_quoting.001",
+      "name": "_verify_csv.TestParseCSV.test_blank_line_is_a_row"
+    },
+    {
+      "number": 20,
+      "id": "qt03_csv_quoting.002",
+      "name": "_verify_csv.TestParseCSV.test_crlf"
+    },
+    {
+      "number": 21,
+      "id": "qt03_csv_quoting.003",
+      "name": "_verify_csv.TestParseCSV.test_does_not_use_csv_module"
+    },
+    {
+      "number": 22,
+      "id": "qt03_csv_quoting.004",
+      "name": "_verify_csv.TestParseCSV.test_embedded_newline"
+    },
+    {
+      "number": 23,
+      "id": "qt03_csv_quoting.005",
+      "name": "_verify_csv.TestParseCSV.test_empty_fields"
+    },
+    {
+      "number": 24,
+      "id": "qt03_csv_quoting.006",
+      "name": "_verify_csv.TestParseCSV.test_escaped_quote"
+    },
+    {
+      "number": 25,
+      "id": "qt03_csv_quoting.007",
+      "name": "_verify_csv.TestParseCSV.test_plain"
+    },
+    {
+      "number": 26,
+      "id": "qt03_csv_quoting.008",
+      "name": "_verify_csv.TestParseCSV.test_quoted_comma"
+    },
+    {
+      "number": 27,
+      "id": "qt03_csv_quoting.009",
+      "name": "_verify_csv.TestParseCSV.test_quoted_empty_field"
+    },
+    {
+      "number": 28,
+      "id": "qt03_csv_quoting.010",
+      "name": "_verify_csv.TestParseCSV.test_trailing_newline_no_extra_row"
+    },
+    {
+      "number": 29,
+      "id": "qt03_csv_quoting.011",
+      "name": "_verify_csv.TestParseCSV.test_unterminated_quote_raises"
+    }
+  ],
+  "qt04_extract_validation": [
+    {
+      "number": 30,
+      "id": "qt04_extract_validation.001",
+      "name": "_verify_refactor.TestBehaviourPreserved.test_all_three_reject_bad_email"
+    },
+    {
+      "number": 31,
+      "id": "qt04_extract_validation.002",
+      "name": "_verify_refactor.TestBehaviourPreserved.test_all_three_reject_short_phone"
+    },
+    {
+      "number": 32,
+      "id": "qt04_extract_validation.003",
+      "name": "_verify_refactor.TestBehaviourPreserved.test_billing_happy_path"
+    },
+    {
+      "number": 33,
+      "id": "qt04_extract_validation.004",
+      "name": "_verify_refactor.TestBehaviourPreserved.test_contacts_happy_path"
+    },
+    {
+      "number": 34,
+      "id": "qt04_extract_validation.005",
+      "name": "_verify_refactor.TestBehaviourPreserved.test_signup_happy_path"
+    },
+    {
+      "number": 35,
+      "id": "qt04_extract_validation.006",
+      "name": "_verify_refactor.TestDriftResolved.test_billing_now_accepts_plus_addressing"
+    },
+    {
+      "number": 36,
+      "id": "qt04_extract_validation.007",
+      "name": "_verify_refactor.TestDriftResolved.test_billing_now_rejects_eleven_digits"
+    },
+    {
+      "number": 37,
+      "id": "qt04_extract_validation.008",
+      "name": "_verify_refactor.TestDuplicationRemoved.test_email_pattern_defined_once"
+    },
+    {
+      "number": 38,
+      "id": "qt04_extract_validation.009",
+      "name": "_verify_refactor.TestDuplicationRemoved.test_phone_digit_logic_defined_once"
+    },
+    {
+      "number": 39,
+      "id": "qt04_extract_validation.010",
+      "name": "_verify_refactor.TestDuplicationRemoved.test_validators_module_exists"
+    }
+  ],
+  "qt05_perf_dedup": [
+    {
+      "number": 40,
+      "id": "qt05_perf_dedup.001",
+      "name": "_verify_dedup.TestCorrectness.test_dedup_accepts_iterator"
+    },
+    {
+      "number": 41,
+      "id": "qt05_perf_dedup.002",
+      "name": "_verify_dedup.TestCorrectness.test_dedup_empty_and_unique"
+    },
+    {
+      "number": 42,
+      "id": "qt05_perf_dedup.003",
+      "name": "_verify_dedup.TestCorrectness.test_dedup_mixed_types"
+    },
+    {
+      "number": 43,
+      "id": "qt05_perf_dedup.004",
+      "name": "_verify_dedup.TestCorrectness.test_dedup_order"
+    },
+    {
+      "number": 44,
+      "id": "qt05_perf_dedup.005",
+      "name": "_verify_dedup.TestCorrectness.test_first_duplicate"
+    },
+    {
+      "number": 45,
+      "id": "qt05_perf_dedup.006",
+      "name": "_verify_dedup.TestCorrectness.test_first_duplicate_is_earliest_second_occurrence"
+    },
+    {
+      "number": 46,
+      "id": "qt05_perf_dedup.007",
+      "name": "_verify_dedup.TestCorrectness.test_first_duplicate_none"
+    },
+    {
+      "number": 47,
+      "id": "qt05_perf_dedup.008",
+      "name": "_verify_dedup.TestPerformance.test_dedup_is_fast"
+    },
+    {
+      "number": 48,
+      "id": "qt05_perf_dedup.009",
+      "name": "_verify_dedup.TestPerformance.test_first_duplicate_is_fast"
+    }
+  ],
+  "qt06_pagination": [
+    {
+      "number": 49,
+      "id": "qt06_pagination.001",
+      "name": "_verify_pagination.TestPaginate.test_bad_per_page_raises"
+    },
+    {
+      "number": 50,
+      "id": "qt06_pagination.002",
+      "name": "_verify_pagination.TestPaginate.test_empty_result_set"
+    },
+    {
+      "number": 51,
+      "id": "qt06_pagination.003",
+      "name": "_verify_pagination.TestPaginate.test_even_division"
+    },
+    {
+      "number": 52,
+      "id": "qt06_pagination.004",
+      "name": "_verify_pagination.TestPaginate.test_keys_preserved"
+    },
+    {
+      "number": 53,
+      "id": "qt06_pagination.005",
+      "name": "_verify_pagination.TestPaginate.test_last_page_of_even_division"
+    },
+    {
+      "number": 54,
+      "id": "qt06_pagination.006",
+      "name": "_verify_pagination.TestPaginate.test_page_below_one_raises"
+    },
+    {
+      "number": 55,
+      "id": "qt06_pagination.007",
+      "name": "_verify_pagination.TestPaginate.test_page_past_end_raises"
+    },
+    {
+      "number": 56,
+      "id": "qt06_pagination.008",
+      "name": "_verify_pagination.TestPaginate.test_partial_last_page"
+    },
+    {
+      "number": 57,
+      "id": "qt06_pagination.009",
+      "name": "_verify_pagination.TestPaginate.test_single_page"
+    }
+  ],
+  "qt07_retry_backoff": [
+    {
+      "number": 58,
+      "id": "qt07_retry_backoff.001",
+      "name": "_verify_retry.TestRetry.test_exponential_schedule_full_jitter"
+    },
+    {
+      "number": 59,
+      "id": "qt07_retry_backoff.002",
+      "name": "_verify_retry.TestRetry.test_invalid_attempts"
+    },
+    {
+      "number": 60,
+      "id": "qt07_retry_backoff.003",
+      "name": "_verify_retry.TestRetry.test_jitter_halves_delay"
+    },
+    {
+      "number": 61,
+      "id": "qt07_retry_backoff.004",
+      "name": "_verify_retry.TestRetry.test_max_delay_caps_growth"
+    },
+    {
+      "number": 62,
+      "id": "qt07_retry_backoff.005",
+      "name": "_verify_retry.TestRetry.test_no_sleep_after_final_attempt"
+    },
+    {
+      "number": 63,
+      "id": "qt07_retry_backoff.006",
+      "name": "_verify_retry.TestRetry.test_reraises_last_exception"
+    },
+    {
+      "number": 64,
+      "id": "qt07_retry_backoff.007",
+      "name": "_verify_retry.TestRetry.test_retries_until_success"
+    },
+    {
+      "number": 65,
+      "id": "qt07_retry_backoff.008",
+      "name": "_verify_retry.TestRetry.test_returns_immediately_on_success"
+    },
+    {
+      "number": 66,
+      "id": "qt07_retry_backoff.009",
+      "name": "_verify_retry.TestRetry.test_single_attempt_never_sleeps"
+    }
+  ],
+  "qt08_cli_feature": [
+    {
+      "number": 67,
+      "id": "qt08_cli_feature.001",
+      "name": "_verify_cli.TestExistingBehaviourUnchanged.test_add_human_output"
+    },
+    {
+      "number": 68,
+      "id": "qt08_cli_feature.002",
+      "name": "_verify_cli.TestExistingBehaviourUnchanged.test_done_human_output"
+    },
+    {
+      "number": 69,
+      "id": "qt08_cli_feature.003",
+      "name": "_verify_cli.TestExistingBehaviourUnchanged.test_empty_list_human_output"
+    },
+    {
+      "number": 70,
+      "id": "qt08_cli_feature.004",
+      "name": "_verify_cli.TestExistingBehaviourUnchanged.test_list_human_output"
+    },
+    {
+      "number": 71,
+      "id": "qt08_cli_feature.005",
+      "name": "_verify_cli.TestExistingBehaviourUnchanged.test_missing_task_still_errors"
+    },
+    {
+      "number": 72,
+      "id": "qt08_cli_feature.006",
+      "name": "_verify_cli.TestJSONFlag.test_add_json"
+    },
+    {
+      "number": 73,
+      "id": "qt08_cli_feature.007",
+      "name": "_verify_cli.TestJSONFlag.test_done_json"
+    },
+    {
+      "number": 74,
+      "id": "qt08_cli_feature.008",
+      "name": "_verify_cli.TestJSONFlag.test_empty_list_json"
+    },
+    {
+      "number": 75,
+      "id": "qt08_cli_feature.009",
+      "name": "_verify_cli.TestJSONFlag.test_flag_after_subcommand"
+    },
+    {
+      "number": 76,
+      "id": "qt08_cli_feature.010",
+      "name": "_verify_cli.TestJSONFlag.test_list_json"
+    },
+    {
+      "number": 77,
+      "id": "qt08_cli_feature.011",
+      "name": "_verify_cli.TestStatsSubcommand.test_stats_empty"
+    },
+    {
+      "number": 78,
+      "id": "qt08_cli_feature.012",
+      "name": "_verify_cli.TestStatsSubcommand.test_stats_human"
+    },
+    {
+      "number": 79,
+      "id": "qt08_cli_feature.013",
+      "name": "_verify_cli.TestStatsSubcommand.test_stats_json"
+    }
+  ],
+  "qt09_write_tests": [
+    {
+      "number": 80,
+      "id": "qt09_write_tests.001",
+      "name": "_verify_mutation.TestCatchesRegressions.test_catches_express_bypasses_free_shipping"
+    },
+    {
+      "number": 81,
+      "id": "qt09_write_tests.002",
+      "name": "_verify_mutation.TestCatchesRegressions.test_catches_express_multiplier"
+    },
+    {
+      "number": 82,
+      "id": "qt09_write_tests.003",
+      "name": "_verify_mutation.TestCatchesRegressions.test_catches_negative_subtotal_validation"
+    },
+    {
+      "number": 83,
+      "id": "qt09_write_tests.004",
+      "name": "_verify_mutation.TestCatchesRegressions.test_catches_per_kg_rate"
+    },
+    {
+      "number": 84,
+      "id": "qt09_write_tests.005",
+      "name": "_verify_mutation.TestCatchesRegressions.test_catches_rounding_precision"
+    },
+    {
+      "number": 85,
+      "id": "qt09_write_tests.006",
+      "name": "_verify_mutation.TestCatchesRegressions.test_catches_threshold_boundary"
+    },
+    {
+      "number": 86,
+      "id": "qt09_write_tests.007",
+      "name": "_verify_mutation.TestCatchesRegressions.test_catches_zero_weight_validation"
+    },
+    {
+      "number": 87,
+      "id": "qt09_write_tests.008",
+      "name": "_verify_mutation.TestSuiteIsUsable.test_suite_file_exists"
+    },
+    {
+      "number": 88,
+      "id": "qt09_write_tests.009",
+      "name": "_verify_mutation.TestSuiteIsUsable.test_suite_passes_on_correct_code"
+    }
+  ],
+  "qt10_state_machine": [
+    {
+      "number": 89,
+      "id": "qt10_state_machine.001",
+      "name": "_verify_order.TestCan.test_can_in_draft"
+    },
+    {
+      "number": 90,
+      "id": "qt10_state_machine.002",
+      "name": "_verify_order.TestCan.test_can_in_paid"
+    },
+    {
+      "number": 91,
+      "id": "qt10_state_machine.003",
+      "name": "_verify_order.TestCan.test_can_in_terminal"
+    },
+    {
+      "number": 92,
+      "id": "qt10_state_machine.004",
+      "name": "_verify_order.TestHappyPath.test_cancel_from_draft"
+    },
+    {
+      "number": 93,
+      "id": "qt10_state_machine.005",
+      "name": "_verify_order.TestHappyPath.test_cancel_from_paid"
+    },
+    {
+      "number": 94,
+      "id": "qt10_state_machine.006",
+      "name": "_verify_order.TestHappyPath.test_full_lifecycle"
+    },
+    {
+      "number": 95,
+      "id": "qt10_state_machine.007",
+      "name": "_verify_order.TestHappyPath.test_refund_from_shipped_and_delivered"
+    },
+    {
+      "number": 96,
+      "id": "qt10_state_machine.008",
+      "name": "_verify_order.TestHappyPath.test_starts_in_draft"
+    },
+    {
+      "number": 97,
+      "id": "qt10_state_machine.009",
+      "name": "_verify_order.TestHistory.test_failed_transition_does_not_touch_history"
+    },
+    {
+      "number": 98,
+      "id": "qt10_state_machine.010",
+      "name": "_verify_order.TestHistory.test_history_records_transitions"
+    },
+    {
+      "number": 99,
+      "id": "qt10_state_machine.011",
+      "name": "_verify_order.TestHistory.test_history_starts_with_draft"
+    },
+    {
+      "number": 100,
+      "id": "qt10_state_machine.012",
+      "name": "_verify_order.TestIllegalTransitions.test_cancelled_is_terminal"
+    },
+    {
+      "number": 101,
+      "id": "qt10_state_machine.013",
+      "name": "_verify_order.TestIllegalTransitions.test_cannot_pay_twice"
+    },
+    {
+      "number": 102,
+      "id": "qt10_state_machine.014",
+      "name": "_verify_order.TestIllegalTransitions.test_cannot_refund_a_draft"
+    },
+    {
+      "number": 103,
+      "id": "qt10_state_machine.015",
+      "name": "_verify_order.TestIllegalTransitions.test_cannot_skip_payment"
+    },
+    {
+      "number": 104,
+      "id": "qt10_state_machine.016",
+      "name": "_verify_order.TestIllegalTransitions.test_delivered_is_terminal_except_refund"
+    },
+    {
+      "number": 105,
+      "id": "qt10_state_machine.017",
+      "name": "_verify_order.TestIllegalTransitions.test_error_message_names_state_and_transition"
+    }
+  ],
+  "qt11_lock_deadlock": [
+    {
+      "number": 106,
+      "id": "qt11_lock_deadlock.001",
+      "name": "_verify_metrics.TestBasics.test_multiple_subscribers"
+    },
+    {
+      "number": 107,
+      "id": "qt11_lock_deadlock.002",
+      "name": "_verify_metrics.TestBasics.test_record_and_snapshot"
+    },
+    {
+      "number": 108,
+      "id": "qt11_lock_deadlock.003",
+      "name": "_verify_metrics.TestBasics.test_reset"
+    },
+    {
+      "number": 109,
+      "id": "qt11_lock_deadlock.004",
+      "name": "_verify_metrics.TestBasics.test_snapshot_is_a_copy"
+    },
+    {
+      "number": 110,
+      "id": "qt11_lock_deadlock.005",
+      "name": "_verify_metrics.TestBasics.test_subscribers_notified"
+    },
+    {
+      "number": 111,
+      "id": "qt11_lock_deadlock.006",
+      "name": "_verify_metrics.TestConcurrentCorrectness.test_concurrent_readers_and_writers"
+    },
+    {
+      "number": 112,
+      "id": "qt11_lock_deadlock.007",
+      "name": "_verify_metrics.TestConcurrentCorrectness.test_no_lost_counts_under_load"
+    },
+    {
+      "number": 113,
+      "id": "qt11_lock_deadlock.008",
+      "name": "_verify_metrics.TestIncident1RecordMany.test_record_many_completes"
+    },
+    {
+      "number": 114,
+      "id": "qt11_lock_deadlock.009",
+      "name": "_verify_metrics.TestIncident1RecordMany.test_record_many_notifies"
+    },
+    {
+      "number": 115,
+      "id": "qt11_lock_deadlock.010",
+      "name": "_verify_metrics.TestIncident1RecordMany.test_record_many_values"
+    },
+    {
+      "number": 116,
+      "id": "qt11_lock_deadlock.011",
+      "name": "_verify_metrics.TestIncident2ReentrantSubscriber.test_subscriber_may_read_snapshot"
+    },
+    {
+      "number": 117,
+      "id": "qt11_lock_deadlock.012",
+      "name": "_verify_metrics.TestIncident2ReentrantSubscriber.test_subscriber_may_record"
+    },
+    {
+      "number": 118,
+      "id": "qt11_lock_deadlock.013",
+      "name": "_verify_metrics.TestIncident3SlowSubscriber.test_counts_survive_the_slow_subscriber"
+    },
+    {
+      "number": 119,
+      "id": "qt11_lock_deadlock.014",
+      "name": "_verify_metrics.TestIncident3SlowSubscriber.test_slow_subscriber_does_not_block_readers"
+    }
+  ],
+  "qt12_minimal_diff": [
+    {
+      "number": 120,
+      "id": "qt12_minimal_diff.001",
+      "name": "_verify_diff.TestCorrectness.test_classic_cases"
+    },
+    {
+      "number": 121,
+      "id": "qt12_minimal_diff.002",
+      "name": "_verify_diff.TestCorrectness.test_disjoint"
+    },
+    {
+      "number": 122,
+      "id": "qt12_minimal_diff.003",
+      "name": "_verify_diff.TestCorrectness.test_empty_inputs"
+    },
+    {
+      "number": 123,
+      "id": "qt12_minimal_diff.004",
+      "name": "_verify_diff.TestCorrectness.test_identical"
+    },
+    {
+      "number": 124,
+      "id": "qt12_minimal_diff.005",
+      "name": "_verify_diff.TestCorrectness.test_pure_insert_and_delete"
+    },
+    {
+      "number": 125,
+      "id": "qt12_minimal_diff.006",
+      "name": "_verify_diff.TestCorrectness.test_randomized_minimality"
+    },
+    {
+      "number": 126,
+      "id": "qt12_minimal_diff.007",
+      "name": "_verify_diff.TestCorrectness.test_repeated_elements"
+    },
+    {
+      "number": 127,
+      "id": "qt12_minimal_diff.008",
+      "name": "_verify_diff.TestCorrectness.test_replacement"
+    },
+    {
+      "number": 128,
+      "id": "qt12_minimal_diff.009",
+      "name": "_verify_diff.TestCorrectness.test_tie_break_delete_before_insert"
+    },
+    {
+      "number": 129,
+      "id": "qt12_minimal_diff.010",
+      "name": "_verify_diff.TestCorrectness.test_works_on_lists_of_strings"
+    },
+    {
+      "number": 130,
+      "id": "qt12_minimal_diff.011",
+      "name": "_verify_diff.TestNoDifflib.test_does_not_use_difflib"
+    },
+    {
+      "number": 131,
+      "id": "qt12_minimal_diff.012",
+      "name": "_verify_diff.TestPerformance.test_thousand_elements"
+    }
+  ],
+  "qt13_di_migration": [
+    {
+      "number": 132,
+      "id": "qt13_di_migration.001",
+      "name": "_verify_store.TestCompatibilityLayer.test_customer_orders"
+    },
+    {
+      "number": 133,
+      "id": "qt13_di_migration.002",
+      "name": "_verify_store.TestCompatibilityLayer.test_orders"
+    },
+    {
+      "number": 134,
+      "id": "qt13_di_migration.003",
+      "name": "_verify_store.TestCompatibilityLayer.test_products"
+    },
+    {
+      "number": 135,
+      "id": "qt13_di_migration.004",
+      "name": "_verify_store.TestCompatibilityLayer.test_report"
+    },
+    {
+      "number": 136,
+      "id": "qt13_di_migration.005",
+      "name": "_verify_store.TestCompatibilityLayer.test_validation_preserved"
+    },
+    {
+      "number": 137,
+      "id": "qt13_di_migration.006",
+      "name": "_verify_store.TestGlobalNoLongerReachedInto.test_no_direct_connection_access_outside_db"
+    },
+    {
+      "number": 138,
+      "id": "qt13_di_migration.007",
+      "name": "_verify_store.TestStoreClass.test_store_exposes_operations"
+    },
+    {
+      "number": 139,
+      "id": "qt13_di_migration.008",
+      "name": "_verify_store.TestStoreClass.test_store_is_independent_of_the_global"
+    },
+    {
+      "number": 140,
+      "id": "qt13_di_migration.009",
+      "name": "_verify_store.TestStoreClass.test_store_round_trip"
+    },
+    {
+      "number": 141,
+      "id": "qt13_di_migration.010",
+      "name": "_verify_store.TestStoreClass.test_store_validation"
+    },
+    {
+      "number": 142,
+      "id": "qt13_di_migration.011",
+      "name": "_verify_store.TestStoreClass.test_two_stores_are_independent"
+    }
+  ],
+  "qt14_aliasing_bug": [
+    {
+      "number": 143,
+      "id": "qt14_aliasing_bug.001",
+      "name": "_verify_inventory.TestCacheIsolation.test_mutating_returned_item_does_not_corrupt_cache"
+    },
+    {
+      "number": 144,
+      "id": "qt14_aliasing_bug.002",
+      "name": "_verify_inventory.TestCacheIsolation.test_nested_structures_are_isolated"
+    },
+    {
+      "number": 145,
+      "id": "qt14_aliasing_bug.003",
+      "name": "_verify_inventory.TestCacheIsolation.test_two_reads_are_independent_objects"
+    },
+    {
+      "number": 146,
+      "id": "qt14_aliasing_bug.004",
+      "name": "_verify_inventory.TestCachingStillWorks.test_discount_does_not_reload"
+    },
+    {
+      "number": 147,
+      "id": "qt14_aliasing_bug.005",
+      "name": "_verify_inventory.TestCachingStillWorks.test_loads_once_per_sku"
+    },
+    {
+      "number": 148,
+      "id": "qt14_aliasing_bug.006",
+      "name": "_verify_inventory.TestCachingStillWorks.test_report_does_not_reload_each_time"
+    },
+    {
+      "number": 149,
+      "id": "qt14_aliasing_bug.007",
+      "name": "_verify_inventory.TestDiscountContract.test_returns_discounted_item"
+    },
+    {
+      "number": 150,
+      "id": "qt14_aliasing_bug.008",
+      "name": "_verify_inventory.TestDiscountContract.test_unknown_sku_still_raises"
+    },
+    {
+      "number": 151,
+      "id": "qt14_aliasing_bug.009",
+      "name": "_verify_inventory.TestReportedBug.test_discount_affects_only_that_item"
+    },
+    {
+      "number": 152,
+      "id": "qt14_aliasing_bug.010",
+      "name": "_verify_inventory.TestReportedBug.test_discount_does_not_compound"
+    },
+    {
+      "number": 153,
+      "id": "qt14_aliasing_bug.011",
+      "name": "_verify_inventory.TestReportedBug.test_discount_is_relative_to_original_price"
+    },
+    {
+      "number": 154,
+      "id": "qt14_aliasing_bug.012",
+      "name": "_verify_inventory.TestReportedBug.test_discount_persists_in_report"
+    },
+    {
+      "number": 155,
+      "id": "qt14_aliasing_bug.013",
+      "name": "_verify_inventory.TestReportedBug.test_promo_tag_not_duplicated"
+    },
+    {
+      "number": 156,
+      "id": "qt14_aliasing_bug.014",
+      "name": "_verify_inventory.TestReportedBug.test_report_is_stable_across_calls"
+    },
+    {
+      "number": 157,
+      "id": "qt14_aliasing_bug.015",
+      "name": "_verify_inventory.TestReportedBug.test_report_unchanged_by_reading_items"
+    }
+  ],
+  "qt15_match_convention": [
+    {
+      "number": 158,
+      "id": "qt15_match_convention.001",
+      "name": "_verify_orders.TestKeysetStability.test_insert_behind_cursor_does_not_skip_rows"
+    },
+    {
+      "number": 159,
+      "id": "qt15_match_convention.002",
+      "name": "_verify_orders.TestMatchesConvention.test_accepts_limit_and_cursor_keywords"
+    },
+    {
+      "number": 160,
+      "id": "qt15_match_convention.003",
+      "name": "_verify_orders.TestMatchesConvention.test_cursor_for_unknown_row_raises_api_error"
+    },
+    {
+      "number": 161,
+      "id": "qt15_match_convention.004",
+      "name": "_verify_orders.TestMatchesConvention.test_cursor_is_opaque_not_a_raw_offset"
+    },
+    {
+      "number": 162,
+      "id": "qt15_match_convention.005",
+      "name": "_verify_orders.TestMatchesConvention.test_default_limit"
+    },
+    {
+      "number": 163,
+      "id": "qt15_match_convention.006",
+      "name": "_verify_orders.TestMatchesConvention.test_invalid_cursor_raises_api_error"
+    },
+    {
+      "number": 164,
+      "id": "qt15_match_convention.007",
+      "name": "_verify_orders.TestMatchesConvention.test_invalid_limit_raises_api_error"
+    },
+    {
+      "number": 165,
+      "id": "qt15_match_convention.008",
+      "name": "_verify_orders.TestMatchesConvention.test_last_page_has_no_next_cursor"
+    },
+    {
+      "number": 166,
+      "id": "qt15_match_convention.009",
+      "name": "_verify_orders.TestMatchesConvention.test_limit_is_capped"
+    },
+    {
+      "number": 167,
+      "id": "qt15_match_convention.010",
+      "name": "_verify_orders.TestMatchesConvention.test_ordered_by_id"
+    },
+    {
+      "number": 168,
+      "id": "qt15_match_convention.011",
+      "name": "_verify_orders.TestMatchesConvention.test_response_shape"
+    },
+    {
+      "number": 169,
+      "id": "qt15_match_convention.012",
+      "name": "_verify_orders.TestTraversal.test_full_traversal_sees_everything_once"
+    },
+    {
+      "number": 170,
+      "id": "qt15_match_convention.013",
+      "name": "_verify_orders.TestTraversal.test_traversal_with_limit_of_one"
+    },
+    {
+      "number": 171,
+      "id": "qt15_match_convention.014",
+      "name": "_verify_orders.TestUsersUntouched.test_users_still_works"
+    }
+  ]
+}

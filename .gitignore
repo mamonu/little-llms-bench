@@ -7,6 +7,16 @@
 /config.json
 /config.local.json
 /settings.json
+/configs/local/
+/configs/cloud/
+# Private by default; publish only the reviewed example files below.
+/configs/*
+!/configs/examples/
+/configs/examples/*
+!/configs/examples/README.md
+!/configs/examples/freetoken-qwen4.json
+!/configs/examples/strata-qwen4.json
+!/configs/examples/lmstudio-oss20b.json
 .env
 .env.*
 !.env.example
